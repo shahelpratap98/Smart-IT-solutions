@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart IT Solutions — Websites for NZ small businesses</title>
+<meta name="description" content="Smart IT Solutions builds affordable, mobile-friendly websites for New Zealand small businesses. You run your business, we'll handle the tech. Get a free quote.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232B59FF'/%3E%3Cpath d='M13 14.5l-4 5.5 4 5.5M27 14.5l4 5.5-4 5.5' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M22.5 12l-5 16' stroke='%23FF5C39' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;650&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15171E; --ink-soft:#565B68; --ink-faint:#8A8F9C;
+  --paper:#FFFFFF; --paper-2:#F4F6FB; --paper-3:#EEF1F8;
+  --line:#E3E7F0; --line-strong:#D2D8E6;
+  --brand:#2B59FF; --brand-700:#1E40D8; --brand-tint:#EAF0FF;
+  --accent:#FF5C39; --accent-700:#E8431F; --accent-tint:#FFEAE3;
+  --ok:#0E9F6E;
+  --radius:18px; --radius-sm:12px; --radius-lg:26px;
+  --shadow-sm:0 1px 2px rgba(21,23,30,.05), 0 2px 8px rgba(21,23,30,.04);
+  --shadow:0 12px 30px -12px rgba(21,23,30,.18), 0 4px 10px -4px rgba(21,23,30,.08);
+  --shadow-brand:0 18px 40px -16px rgba(43,89,255,.45);
+  --maxw:1120px;
+  --font-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --font-mono:"Space Mono","SFMono-Regular",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body); color:var(--ink); background:var(--paper);
+  line-height:1.6; -webkit-font-smoothing:antialiased; font-size:17px;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(var(--maxw),92vw);margin-inline:auto}
+.section{padding:104px 0}
+.section--tint{background:var(--paper-2)}
+.section--ink{background:var(--ink);color:#EDEFF5}
+@media(max-width:760px){.section{padding:68px 0}}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.04;letter-spacing:-.02em;font-weight:700;color:var(--ink)}
+.display{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800;letter-spacing:-.035em}
+.h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.h3{font-size:clamp(1.2rem,2vw,1.45rem)}
+.section--ink h1,.section--ink h2,.section--ink h3{color:#fff}
+.eyebrow{
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brand);font-weight:700;display:inline-flex;align-items:center;gap:.55rem;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--brand);border-radius:2px}
+.eyebrow--accent{color:var(--accent)}.eyebrow--accent::before{background:var(--accent)}
+.lead{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--ink-soft);max-width:54ch}
+.muted{color:var(--ink-soft)}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;font-family:var(--font-body);
+  font-weight:600;font-size:1rem;padding:.92rem 1.5rem;border-radius:999px;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+  white-space:nowrap;
+}
+.btn svg{width:18px;height:18px}
+.btn--primary{background:var(--brand);color:#fff;box-shadow:var(--shadow-brand)}
+.btn--primary:hover{background:var(--brand-700);transform:translateY(-2px)}
+.btn--accent{background:var(--accent);color:#fff}
+.btn--accent:hover{background:var(--accent-700);transform:translateY(-2px)}
+.btn--ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn--ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn--lg{padding:1.05rem 1.8rem;font-size:1.06rem}
+.btn--block{width:100%;justify-content:center}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:var(--font-display);font-weight:800;font-size:1.12rem;letter-spacing:-.02em}
+.brand .logo{width:38px;height:38px;flex:none}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{
+  padding:.55rem .85rem;border-radius:10px;font-weight:500;color:var(--ink-soft);font-size:.97rem;
+  transition:color .15s ease,background .15s ease;
+}
+.nav-links a:hover{color:var(--ink);background:var(--paper-3)}
+.nav-links a.is-active{color:var(--brand);font-weight:600}
+.nav-cta{display:flex;align-items:center;gap:.5rem}
+.nav-toggle{display:none;background:none;border:1px solid var(--line-strong);border-radius:10px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{content:"";display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.nav-toggle span::before{transform:translateY(-6px)}.nav-toggle span::after{transform:translateY(4px)}
+@media(max-width:860px){
+  .nav-links{
+    position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;
+    background:#fff;border-bottom:1px solid var(--line);padding:14px 4vw 22px;
+    transform:translateY(-12px);opacity:0;pointer-events:none;transition:.22s;
+  }
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links a{padding:.85rem 1rem;font-size:1.05rem}
+  .nav-toggle{display:flex}
+  .nav-cta .btn--ghost{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:78px 0 96px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(60% 50% at 82% 8%,rgba(43,89,255,.10),transparent 70%),
+    radial-gradient(50% 45% at 6% 88%,rgba(255,92,57,.08),transparent 70%);
+}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.hero h1{margin:18px 0 20px}
+.hero .accent-word{color:var(--brand)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:.92rem;color:var(--ink-soft)}
+.hero-trust span{display:inline-flex;align-items:center;gap:.45rem}
+.tick{width:18px;height:18px;border-radius:50%;background:var(--brand-tint);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tick svg{width:11px;height:11px}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:44px}.hero{padding:52px 0 64px}}
+
+/* ---------- browser mockup (signature) ---------- */
+.mock{
+  background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  overflow:hidden;position:relative;
+}
+.mock-bar{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#FF5F57}.dots i:nth-child(2){background:#FEBC2E}.dots i:nth-child(3){background:#28C840}
+.url{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-family:var(--font-mono);font-size:.74rem;color:var(--ink-faint);display:flex;align-items:center;gap:.5rem}
+.url svg{width:12px;height:12px;color:var(--ok)}
+.mock-body{padding:18px;display:grid;gap:14px;background:#fff}
+.sk{border-radius:10px;background:linear-gradient(110deg,var(--paper-3) 30%,#fff 50%,var(--paper-3) 70%);background-size:200% 100%;opacity:0;transform:translateY(10px)}
+.sk-hero{height:90px;background:linear-gradient(120deg,var(--brand),#5b7bff);opacity:0;transform:translateY(10px);border-radius:12px;position:relative;overflow:hidden}
+.sk-hero::after{content:"";position:absolute;left:18px;top:20px;width:55%;height:14px;background:rgba(255,255,255,.85);border-radius:6px;box-shadow:0 26px 0 -3px rgba(255,255,255,.55),0 46px 0 -6px rgba(255,255,255,.4)}
+.sk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sk-card{height:64px;border:1px solid var(--line);border-radius:10px;opacity:0;transform:translateY(10px);background:var(--paper-2)}
+.sk-line{height:13px;border-radius:6px;opacity:0;transform:translateY(8px);background:var(--paper-3)}
+.sk-line.w70{width:70%}.sk-line.w45{width:45%}
+.sk-btn{height:34px;width:130px;border-radius:8px;background:var(--accent);opacity:0;transform:translateY(8px)}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:-200% 0}}
+.mock.play .sk-hero{animation:pop .5s .15s forwards}
+.mock.play .sk-line:nth-of-type(1){animation:pop .5s .35s forwards}
+.mock.play .sk-line:nth-of-type(2){animation:pop .5s .45s forwards}
+.mock.play .sk-btn{animation:pop .5s .6s forwards}
+.mock.play .sk-row .sk-card:nth-child(1){animation:pop .5s .75s forwards}
+.mock.play .sk-row .sk-card:nth-child(2){animation:pop .5s .85s forwards}
+.mock.play .sk-row .sk-card:nth-child(3){animation:pop .5s .95s forwards}
+.mock-tag{
+  position:absolute;right:-14px;bottom:18px;background:var(--ink);color:#fff;font-family:var(--font-mono);
+  font-size:.72rem;padding:.5rem .8rem;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);
+}
+.mock.play .mock-tag{animation:pop .5s 1.15s forwards}
+@media(prefers-reduced-motion:reduce){
+  .sk,.sk-hero,.sk-card,.sk-line,.sk-btn,.mock-tag{opacity:1!important;transform:none!important;animation:none!important}
+}
+
+/* ---------- logo strip / stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{padding:6px 4px}
+.stat b{font-family:var(--font-display);font-size:2.1rem;display:block;letter-spacing:-.03em}
+.stat .accent{color:var(--accent)}.stat .brandc{color:var(--brand)}
+.stat span{font-size:.92rem;color:var(--ink-soft)}
+@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr);gap:26px 18px}}
+
+/* ---------- cards / grid ---------- */
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid-3,.grid-2,.grid-4{grid-template-columns:1fr}}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  position:relative;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+.card .ico{
+  width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:var(--brand-tint);color:var(--brand);margin-bottom:18px;
+}
+.card .ico svg{width:24px;height:24px}
+.card--accent .ico{background:var(--accent-tint);color:var(--accent)}
+.card h3{margin-bottom:8px;font-size:1.2rem}
+.card p{color:var(--ink-soft);font-size:.98rem}
+.section-head{max-width:62ch;margin-bottom:48px}
+.section-head.center{margin-inline:auto}
+.section-head h2{margin:14px 0 14px}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--brand),var(--accent));opacity:.25;z-index:0}
+.step{position:relative;z-index:1}
+.step .num{
+  width:60px;height:60px;border-radius:16px;background:#fff;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:1.4rem;
+  color:var(--brand);box-shadow:var(--shadow-sm);margin-bottom:18px;
+}
+.step:nth-child(4) .num{color:var(--accent)}
+.step h3{font-size:1.12rem;margin-bottom:6px}
+.step p{color:var(--ink-soft);font-size:.95rem}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr);gap:30px}.steps::before{display:none}}
+@media(max-width:460px){.steps{grid-template-columns:1fr}}
+
+/* ---------- feature split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:880px){.split{grid-template-columns:1fr;gap:36px}}
+.feat-list{list-style:none;display:grid;gap:18px;margin-top:8px}
+.feat-list li{display:flex;gap:14px;align-items:flex-start}
+.feat-list .fi{width:34px;height:34px;border-radius:10px;flex:none;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.feat-list .fi svg{width:18px;height:18px}
+.feat-list b{display:block;font-weight:650;font-family:var(--font-display);letter-spacing:-.01em}
+.feat-list p{color:var(--ink-soft);font-size:.95rem}
+.panel{background:var(--ink);border-radius:var(--radius-lg);padding:38px;color:#D9DCE6;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(43,89,255,.55),transparent 70%);top:-90px;right:-70px}
+.panel h3{color:#fff;font-size:1.5rem;margin-bottom:8px;position:relative}
+.panel .pquote{font-size:1.05rem;line-height:1.65;position:relative}
+.panel .psig{margin-top:22px;font-family:var(--font-mono);font-size:.82rem;color:#9aa3c0;position:relative}
+
+/* ---------- pricing ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+@media(max-width:900px){.tiers{grid-template-columns:1fr;max-width:460px;margin-inline:auto}}
+.tier{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;box-shadow:var(--shadow-sm)}
+.tier--featured{border-color:var(--brand);box-shadow:var(--shadow-brand);position:relative}
+.tier--featured::after{content:"Most popular";position:absolute;top:-12px;left:30px;background:var(--brand);color:#fff;font-size:.72rem;font-family:var(--font-mono);letter-spacing:.06em;padding:.3rem .7rem;border-radius:999px}
+.tier .tname{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.tier .price{font-family:var(--font-display);font-size:2.5rem;font-weight:800;letter-spacing:-.03em;margin:10px 0 2px}
+.tier .price small{font-size:.95rem;font-weight:500;color:var(--ink-soft);font-family:var(--font-body)}
+.tier .pfrom{font-size:.82rem;color:var(--ink-faint);margin-bottom:18px}
+.tier ul{list-style:none;display:grid;gap:11px;margin:14px 0 26px}
+.tier li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem;color:var(--ink-soft)}
+.tier li svg{width:18px;height:18px;color:var(--brand);flex:none;margin-top:2px}
+.tier--featured li svg{color:var(--brand)}
+.tier .btn{margin-top:auto}
+
+/* ---------- detailed service rows ---------- */
+.srow{display:grid;grid-template-columns:auto 1fr;gap:24px;padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm)}
+.srow + .srow{margin-top:18px}
+.srow .ico{width:56px;height:56px;border-radius:15px;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center}
+.srow:nth-child(even) .ico{background:var(--accent-tint);color:var(--accent)}
+.srow .ico svg{width:28px;height:28px}
+.srow h3{font-size:1.3rem;margin-bottom:8px}
+.srow p{color:var(--ink-soft);margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.8rem;font-family:var(--font-mono);background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft);padding:.32rem .7rem;border-radius:999px}
+@media(max-width:560px){.srow{grid-template-columns:1fr;gap:16px}}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:780px;margin-inline:auto}
+.qa{border:1px solid var(--line);border-radius:var(--radius-sm);background:#fff;margin-bottom:12px;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
+.qa[open]{border-color:var(--line-strong);box-shadow:var(--shadow-sm)}
+.qa summary{
+  list-style:none;cursor:pointer;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  font-family:var(--font-display);font-weight:600;font-size:1.06rem;letter-spacing:-.01em;
+}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .plus{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center;transition:.25s}
+.qa[open] summary .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.qa .ans{padding:0 24px 24px;color:var(--ink-soft);font-size:1rem}
+.qa .ans p+p{margin-top:12px}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:46px;align-items:start}
+@media(max-width:880px){.contact-grid{grid-template-columns:1fr;gap:38px}}
+.contact-card{display:flex;gap:16px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);margin-bottom:16px}
+.contact-card .ico{width:46px;height:46px;border-radius:12px;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.contact-card .ico svg{width:22px;height:22px}
+.contact-card b{font-family:var(--font-display);display:block;margin-bottom:2px}
+.contact-card a{color:var(--brand);font-weight:600;word-break:break-word}
+.contact-card span{color:var(--ink-soft);font-size:.95rem}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;box-shadow:var(--shadow)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;font-family:var(--font-body);font-size:1rem;color:var(--ink);
+  padding:.85rem 1rem;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper-2);transition:.18s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px var(--brand-tint)}
+.field textarea{min-height:130px;resize:vertical}
+.form-note{font-size:.85rem;color:var(--ink-faint);margin-top:14px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+
+/* ---------- CTA band ---------- */
+.cta-band{position:relative;border-radius:var(--radius-lg);padding:64px 48px;overflow:hidden;background:var(--brand);color:#fff;text-align:center}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 120% at 100% 0%,rgba(255,92,57,.55),transparent 60%),radial-gradient(50% 120% at 0% 100%,rgba(0,0,0,.25),transparent 60%)}
+.cta-band > *{position:relative}
+.cta-band h2{color:#fff;margin-bottom:14px}
+.cta-band p{color:rgba(255,255,255,.86);max-width:48ch;margin:0 auto 26px;font-size:1.1rem}
+.cta-band .btn--ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.cta-band .btn--ghost:hover{background:rgba(255,255,255,.2)}
+@media(max-width:600px){.cta-band{padding:48px 26px}}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--ink);color:#AEB4C6;padding:64px 0 30px}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+.site-footer .brand{color:#fff}
+.site-footer .fdesc{margin-top:16px;max-width:34ch;font-size:.95rem;color:#9097ab}
+.fcol h4{color:#fff;font-size:.8rem;font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;font-weight:700}
+.fcol ul{list-style:none;display:grid;gap:10px}
+.fcol a{color:#AEB4C6;font-size:.96rem;transition:color .15s}
+.fcol a:hover{color:#fff}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding-top:24px;font-size:.86rem;color:#7c83996}
+.footer-bottom span{color:#787f95}
+@media(max-width:760px){.footer-top{grid-template-columns:1fr 1fr}.footer-top .fbrand{grid-column:1/-1}}
+@media(max-width:460px){.footer-top{grid-template-columns:1fr}}
+
+/* page hero (inner pages) */
+.page-hero{padding:64px 0 10px}
+.page-hero .display{font-size:clamp(2.2rem,5vw,3.6rem)}
+.page-hero .lead{margin-top:18px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body data-page="home">
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Smart IT Solutions home"><svg class="logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2B59FF"/><path d="M13 14.5l-4 5.5 4 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14.5l4 5.5-4 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 12l-5 16" stroke="#FF5C39" stroke-width="2.4" stroke-linecap="round"/></svg><span>Smart IT Solutions</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="is-active">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--ghost" href="services.html">Our services</a>
+      <a class="btn btn--primary" href="contact.html">Get a free quote</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Web design &amp; build · New Zealand</span>
+      <h1 class="display">Get your business <span class="accent-word">online</span> — the easy way.</h1>
+      <p class="lead">Smart IT Solutions builds fast, modern websites for small businesses that don't have one yet. You run your business. We'll handle the tech.</p>
+      <div class="hero-cta">
+        <a class="btn btn--primary btn--lg" href="contact.html">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="services.html">See what we do</a>
+      </div>
+      <div class="hero-trust">
+        <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> No jargon, ever</span>
+        <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Works on every phone</span>
+        <span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Built for small budgets</span>
+      </div>
+    </div>
+
+    <!-- signature: self-assembling browser mockup -->
+    <div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> yourbusiness.co.nz</div>
+        </div>
+        <div class="mock-body">
+          <div class="sk-hero"></div>
+          <div class="sk-line w70"></div>
+          <div class="sk-line w45"></div>
+          <div class="sk-btn"></div>
+          <div class="sk-row">
+            <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
+          </div>
+        </div>
+        <div class="mock-tag">building your site…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS / TRUST -->
+<section class="section section--tint">
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat"><b class="brandc">73%</b><span>of customers check a business online before visiting</span></div>
+      <div class="stat"><b class="brandc">1–2 wks</b><span>typical turnaround from chat to launch</span></div>
+      <div class="stat"><b class="accent">100%</b><span>mobile-friendly, every build</span></div>
+      <div class="stat"><b class="accent">$0</b><span>to get a quote and talk it through</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">What we do</span>
+      <h2 class="h2">Everything you need to look good online</h2>
+      <p class="lead">From your first website to keeping it fresh, it's all handled in one place.</p>
+    </div>
+    <div class="grid grid-4 reveal">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><h3>Business websites</h3><p>A clean, professional multi-page site that tells customers who you are and what you offer.</p></div>
+      <div class="card card--accent"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></div><h3>Landing pages</h3><p>One focused page to promote an offer, a service, or an event — and turn clicks into enquiries.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>Online setup</h3><p>Domain, hosting, business email and your Google profile — all sorted and connected for you.</p></div>
+      <div class="card card--accent"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6z"/></svg></div><h3>Care &amp; updates</h3><p>Ongoing tweaks, content changes and support so your site stays current as you grow.</p></div>
+    </div>
+    <div class="center" style="margin-top:36px">
+      <a class="btn btn--ghost btn--lg" href="services.html">See full services &amp; pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow eyebrow--accent">How it works</span>
+      <h2 class="h2">Four simple steps to live</h2>
+      <p class="lead">No confusing tech talk. Here's exactly what happens when we work together.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="num">1</div><h3>We chat</h3><p>Tell me about your business and what you need. Free, friendly, no pressure.</p></div>
+      <div class="step"><div class="num">2</div><h3>I design</h3><p>You get a clean, mobile-first design built around your brand and your customers.</p></div>
+      <div class="step"><div class="num">3</div><h3>We build</h3><p>I develop the site, connect your domain and hosting, and test it everywhere.</p></div>
+      <div class="step"><div class="num">4</div><h3>You launch</h3><p>Your site goes live and I show you how to keep it updated yourself.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY / SPLIT -->
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">Why Smart IT Solutions</span>
+      <h2 class="h2" style="margin:14px 0 26px">Made for small businesses, not big budgets</h2>
+      <ul class="feat-list">
+        <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg></span><div><b>Looks great on phones</b><p>Most of your customers will find you on mobile. Every site is built to shine there first.</p></div></li>
+        <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><div><b>Easy to find on Google</b><p>Solid basic SEO so the right people can actually discover your business.</p></div></li>
+        <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></span><div><b>Plain-English support</b><p>You'll always understand what's happening. Ask me anything, any time.</p></div></li>
+        <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Local and reachable</b><p>Based in New Zealand and working with small businesses nationwide.</p></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="panel">
+        <h3>"I just want a website. Make it simple."</h3>
+        <p class="pquote">That's exactly the brief I love. You don't need to learn web design or wrestle with builders — you tell me about your business, and I turn it into a site you're proud to share.</p>
+        <p class="psig">— Shahel Pratap, Smart IT Solutions</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h2 class="h2">Ready to get your business online?</h2>
+      <p>Tell me a bit about what you do and I'll put together a free, no-obligation quote.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn--accent btn--lg" href="contact.html">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a class="btn btn--ghost btn--lg" href="mailto:shahel.pratap98@gmail.com">Email me directly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="fbrand">
+        <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2B59FF"/><path d="M13 14.5l-4 5.5 4 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14.5l4 5.5-4 5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 12l-5 16" stroke="#FF5C39" stroke-width="2.4" stroke-linecap="round"/></svg><span>Smart IT Solutions</span></a>
+        <p class="fdesc">Friendly, affordable websites for New Zealand small businesses. You run the business — we'll handle the tech.</p>
+      </div>
+      <div class="fcol">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:shahel.pratap98@gmail.com">shahel.pratap98@gmail.com</a></li>
+          <li><a href="contact.html">Request a quote</a></li>
+          <li><span style="color:#9097ab">Based in New Zealand</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> Smart IT Solutions. All rights reserved.</span>
+      <span>Designed &amp; built by Shahel Pratap.</span>
+    </div>
+  </div>
+</footer>
+<script>
+  // year
+  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+  // mobile nav
+  var t=document.getElementById('navToggle'), n=document.getElementById('navLinks');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');});
+    n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false');});});}
+  // hero mockup play
+  var m=document.querySelector('.mock'); if(m){setTimeout(function(){m.classList.add('play');},250);}
+  // scroll reveal
+  var ro=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && ro.length){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    ro.forEach(function(el){io.observe(el);});
+  } else { ro.forEach(function(el){el.classList.add('in');}); }
+</script>
+
+</body>
+</html>
